@@ -1,4 +1,13 @@
-### iOS/WatchOS
+## Android
+
+* すでにAndroid Studioからプロジェクト新規作成すると、空のActivityがJetpackComposeになっていた。xmlとどちらかを選ぶ、とかない。
+  * まだxml, Activity, Fragmentのサポートはあるが、これらから`JetpackCompose`の段階的リプレイスは大規模なプロジェクトで現実的だろうか。
+
+1. [PostFromSwitch](./PostFromSwitch/) ... ストア公開中。NintendoSwitchと接続して、画像ファイルを端末にダウンロード
+  * 現在は制作過程メモのみ
+
+
+## iOS/WatchOS
 * ManualSplash ... 手動スプラッシュ
   * iOSのスプラッシュ画面は、LaunchScreenで設定できるが、表示中に裏でロード（WebAPIでログインとか情報取得）したい場合、手製で画面を作成することになる。
 * LocalLocalize ... アプリ内で言語指定するローカライズ
@@ -13,21 +22,6 @@
   * 郵便番号入力からWebAPIを用いて、結果が来たらデータを変換して表示を更新する
   * ネットワーク異常系までは書いていない
   
-### Android
-* 結局、JetpackComposeの方がいい？
-  * もう現在のバージョンが、プロジェクト新規作成すると空のActivityがJetpackComposeになっていた。xmlとどちらかを選ぶ、とかない。
-
-#### PostFromSwitch ... NintendoSwitchと接続して、画像ファイルを端末にダウンロード
-* WebViewでindex.htmlを読ませて、画像URLをリスト保持する。
-* DownloadManagerはなぜか起動しなかったので、素直にInputStreamでダウンロードした。
-* `WifiNetworkSuggestion`で接続できたが、P2Pは`WifiNetworkSpecifier`を使ったほうがいいらしいので置き換える
-* `connectivityManager.unregisterNetworkCallback(this)`で解除できるらしい？
-* HashTag
-  * 追加・編集・削除
-  * タグ名、使用回数、紐付きそうなID
-* TCAはSwiftUIだったか。JetpackComposeはStateとViewModelを素直に用いていく、何アーキテクチャとすればいいのか。
-  * 「ハッハー！ViewModelは使わない方がいい」と海外の人は言っているが、DIどうするんだ。なぜかContextをinjectがうまくいかない。むしろ「そんなところでContextに依存させるなよ」ってことか。
-  * -> `koin`から`hilt`に変えたらできた。詳しい原因は覚えていない。
 
 ### bucket list やりたいことリスト
 * [ ] SwiftUIで、全画面モーダル
